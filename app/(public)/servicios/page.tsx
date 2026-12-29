@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import ServiciosClientPage from "./servicios-client-page";
 
 export const metadata: Metadata = {
-  title: "Web Design Services & Branding Solutions",
-  description:
-    "Explore web design, landing pages, branding and digital presence services created to help businesses look professional and grow online.",
+  title: "Servicios de diseño web, branding y redes sociales",
+  description: "Sitios web, tiendas en línea, logos, marcas, redes sociales, perfiles de Google, interiores y automatización para negocios en Waterbury, CT y en línea.",
+  alternates: { canonical: "https://www.codedesignla.com/servicios" },
+  openGraph: {
+    title: "Servicios de diseño web, branding y redes sociales | CodeDesignLA",
+    description: "Sitios web, tiendas en línea, logos, marcas, redes sociales, perfiles de Google, interiores y automatización para negocios en Waterbury, CT y en línea.",
+    url: "https://www.codedesignla.com/servicios",
+  },
 };
 
 export default function ServiciosPage() {
