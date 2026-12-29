@@ -123,7 +123,7 @@ export default function ServiciosPage() {
         </div>
 
         {/* Delivery Info Card */}
-        <Card className="mb-12 border-border">
+        <Card className="reveal mb-12 border-border">
           <CardHeader>
             <h2 className="text-lg font-semibold">
               {t.services.deliveryTitle}
@@ -195,7 +195,7 @@ export default function ServiciosPage() {
               [];
 
             return (
-              <Card key={service.id} className="border-border">
+              <Card key={service.id} className="reveal border-border hover:shadow-lg">
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">

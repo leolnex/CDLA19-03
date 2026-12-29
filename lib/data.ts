@@ -890,7 +890,7 @@ async function refreshServiceImages() {
 
 // Actualiza los proyectos demo existentes a los mockups de marca actuales.
 async function refreshDemoProjects() {
-  for (const project of initialData.projects) {
+  for (const project of initialData.projects.filter((pr) => /^proyecto-\d+$/.test(pr.slug))) {
     await executeQuery(
       `UPDATE cdla_projects
        SET category = ?, title_es = ?, title_en = ?, desc_es = ?, desc_en = ?,

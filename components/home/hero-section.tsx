@@ -200,10 +200,11 @@ export function HeroSection() {
                     fill
                     priority
                     loading="eager"
-                    className="object-cover transition-transform duration-300 hover:scale-105"
+                    className="fade-swap object-cover transition-transform duration-500 hover:scale-105"
                     sizes="(max-width: 768px) 50vw, 25vw"
                     unoptimized={isApiImage}
                   />
+                  <span className="absolute bottom-2 left-2 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-sm">CodeDesignLA</span>
                 </div>
               );
             })}
