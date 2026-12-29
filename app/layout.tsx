@@ -16,20 +16,30 @@ const roboto = Roboto({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.codedesignla.com"),
   title: {
-    default: "CodeDesignLA | Web Design, Branding & Digital Presence",
+    default: "CodeDesignLA | Diseño Web, Branding y Presencia Digital en Waterbury, CT",
     template: "%s | CodeDesignLA",
   },
   description:
-    "CodeDesignLA creates professional websites, branding, landing pages and digital presence solutions for modern businesses.",
+    "CodeDesignLA crea sitios web profesionales, tiendas en línea, logos, marcas, redes sociales y perfiles de empresa en Google para negocios en Waterbury, Connecticut y en línea. Web design, branding and digital presence in Spanish and English.",
   keywords: [
-    "web design",
+    "diseño web Waterbury CT",
+    "web design Waterbury CT",
+    "diseño de páginas web",
+    "tiendas en línea",
+    "diseño de logos",
     "branding",
-    "landing pages",
-    "digital presence",
-    "website design",
-    "business websites",
+    "redes sociales para negocios",
+    "perfil de empresa en Google",
+    "diseño de interiores",
+    "tarjetas de presentación",
     "CodeDesignLA",
   ],
+  alternates: { canonical: "https://www.codedesignla.com" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
   authors: [{ name: "CodeDesignLA" }],
   manifest: "/site.webmanifest",
   icons: {
@@ -44,20 +54,56 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "CodeDesignLA | Web Design, Branding & Digital Presence",
+    title: "CodeDesignLA | Diseño Web, Branding y Presencia Digital",
     description:
-      "CodeDesignLA creates professional websites, branding, landing pages and digital presence solutions for modern businesses.",
+      "Sitios web, tiendas en línea, logos, marcas, redes sociales y perfiles de Google para negocios en Waterbury, CT y en línea.",
     url: "https://www.codedesignla.com",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=630&fit=crop",
+        width: 1200,
+        height: 630,
+        alt: "CodeDesignLA — diseño web y presencia digital",
+      },
+    ],
     siteName: "CodeDesignLA",
-    locale: "en_US",
+    locale: "es_US",
+    alternateLocale: ["en_US"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "CodeDesignLA | Web Design, Branding & Digital Presence",
+    title: "CodeDesignLA | Diseño Web, Branding y Presencia Digital",
     description:
-      "CodeDesignLA creates professional websites, branding, landing pages and digital presence solutions for modern businesses.",
+      "Sitios web, tiendas en línea, logos, marcas y redes sociales para negocios en Waterbury, CT y en línea.",
+    images: ["https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=630&fit=crop"],
   },
+};
+
+
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "CodeDesignLA",
+  url: "https://www.codedesignla.com",
+  email: "leonardolnex@gmail.com",
+  telephone: "+1-570-914-4529",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "661 Wilson St",
+    addressLocality: "Waterbury",
+    addressRegion: "CT",
+    postalCode: "06708",
+    addressCountry: "US",
+  },
+  areaServed: ["Waterbury, CT", "Connecticut", "United States", "Online"],
+  knowsLanguage: ["es", "en"],
+  description:
+    "Diseño web, tiendas en línea, logos y marcas, redes sociales, perfiles de empresa en Google, diseño de interiores y automatización para negocios.",
+  sameAs: [
+    "https://facebook.com/codedesignla",
+    "https://instagram.com/codedesignla",
+  ],
 };
 
 export default function RootLayout({
@@ -76,7 +122,11 @@ export default function RootLayout({
         >
           <LanguageProvider>
             <AuthProvider>
-              <DbInitializer />
+              <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+            />
+            <DbInitializer />
               {children}
             </AuthProvider>
           </LanguageProvider>
