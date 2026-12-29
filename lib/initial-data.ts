@@ -134,28 +134,28 @@ export const initialData: AppData = {
     },
     {
       id: "6",
-      slug: "presencia-digital-y-sitios-web-con-ia",
+      slug: "presencia-digital-y-sitios-web",
       category: "website",
-      title_es: "Presencia digital y sitios web con IA",
-      title_en: "Digital Presence & AI-Powered Websites",
+      title_es: "Presencia digital y sitios web",
+      title_en: "Digital Presence & Websites",
       desc_es:
-        "Sitios web a medida y presencia digital completa para negocios, apoyados con inteligencia artificial.",
+        "Sitios web a medida y presencia digital completa para negocios.",
       desc_en:
-        "Custom websites and complete digital presence for businesses, powered by artificial intelligence.",
+        "Custom websites and complete digital presence for businesses.",
       ideal_es: "Negocios locales, emprendedores y profesionales",
       ideal_en: "Local businesses, entrepreneurs and professionals",
       bullets_es: [
         "Sitios web a medida y tiendas en línea",
         "Páginas de aterrizaje y embudos de venta",
         "Rediseño y modernización de sitios web",
-        "SEO y posicionamiento en buscadores y respuestas de IA",
+        "SEO y posicionamiento en buscadores",
         "Mantenimiento, velocidad y seguridad web",
       ],
       bullets_en: [
         "Custom websites and online stores",
         "Landing pages and sales funnels",
         "Website redesign and modernization",
-        "SEO for search engines and AI answers",
+        "SEO for search engines",
         "Website maintenance, speed and security",
       ],
       hero_images: [],
@@ -165,10 +165,10 @@ export const initialData: AppData = {
     },
     {
       id: "7",
-      slug: "marca-diseno-y-publicidad-con-ia",
+      slug: "marca-diseno-y-publicidad",
       category: "logo",
-      title_es: "Marca, diseño y publicidad con IA",
-      title_en: "Branding, Design & AI Advertising",
+      title_es: "Marca, diseño y publicidad",
+      title_en: "Branding, Design & Advertising",
       desc_es:
         "Identidad visual, diseño gráfico y publicidad para que tu negocio se vea profesional en todas partes.",
       desc_en:
@@ -179,14 +179,14 @@ export const initialData: AppData = {
         "Marcas, identidad visual y logotipos",
         "Anuncios para redes sociales y Google",
         "Empaques, menús, tarjetas y material impreso",
-        "Fotografía de productos y retoque de imágenes con IA",
+        "Fotografía de productos y retoque de imágenes",
         "Videos, reels y animaciones promocionales",
       ],
       bullets_en: [
         "Brands, visual identity and logos",
         "Ads for social media and Google",
         "Packaging, menus, cards and print material",
-        "Product photography and AI image retouching",
+        "Product photography and image retouching",
         "Promotional videos, reels and animations",
       ],
       hero_images: [],
@@ -196,10 +196,10 @@ export const initialData: AppData = {
     },
     {
       id: "8",
-      slug: "redes-sociales-y-contenido-con-ia",
+      slug: "redes-sociales-y-contenido",
       category: "redes",
-      title_es: "Redes sociales y contenido con IA",
-      title_en: "Social Media & AI Content",
+      title_es: "Redes sociales y contenido",
+      title_en: "Social Media & Content",
       desc_es:
         "Contenido constante y profesional para tus redes sociales, en español e inglés.",
       desc_en:
@@ -261,9 +261,9 @@ export const initialData: AppData = {
       title_es: "Diseño de interiores y visualización de espacios",
       title_en: "Interior Design & Space Visualization",
       desc_es:
-        "Mira cómo se verá tu casa o negocio antes de construir o remodelar, con visualización apoyada en IA.",
+        "Mira cómo se verá tu casa o negocio antes de construir o remodelar, con visualización previa.",
       desc_en:
-        "See how your home or business will look before building or remodeling, with AI-assisted visualization.",
+        "See how your home or business will look before building or remodeling, with preview visualization.",
       ideal_es: "Hogares, restaurantes, oficinas y locales",
       ideal_en: "Homes, restaurants, offices and retail spaces",
       bullets_es: [
@@ -285,29 +285,29 @@ export const initialData: AppData = {
     },
     {
       id: "11",
-      slug: "automatizacion-e-ia-para-negocios",
+      slug: "automatizacion-para-negocios",
       category: "otros",
-      title_es: "Automatización e IA para negocios",
-      title_en: "Automation & AI for Businesses",
+      title_es: "Automatización para negocios",
+      title_en: "Business Automation",
       desc_es:
-        "Herramientas de inteligencia artificial que atienden clientes y automatizan tareas repetitivas de tu negocio.",
+        "Herramientas digitales que atienden clientes y automatizan tareas repetitivas de tu negocio.",
       desc_en:
-        "AI tools that serve customers and automate your business's repetitive tasks.",
+        "Digital tools that serve customers and automate your business's repetitive tasks.",
       ideal_es: "Negocios que reciben mensajes, citas y pedidos",
       ideal_en: "Businesses handling messages, appointments and orders",
       bullets_es: [
-        "Asistentes virtuales y chatbots de atención al cliente",
+        "Asistentes virtuales y respuestas automáticas para clientes",
         "Automatización de mensajes, citas y seguimiento",
-        "Reservas y formularios inteligentes",
+        "Reservas y formularios en línea",
         "Automatización de correos, facturas y reportes",
-        "Capacitación en herramientas de IA",
+        "Capacitación en herramientas digitales",
       ],
       bullets_en: [
-        "Virtual assistants and customer service chatbots",
+        "Virtual assistants and automated customer replies",
         "Message, appointment and follow-up automation",
-        "Smart booking and forms",
+        "Online booking and forms",
         "Email, invoice and report automation",
-        "AI tools training",
+        "Digital tools training",
       ],
       hero_images: [],
       status: "publish",
@@ -345,10 +345,10 @@ export const initialData: AppData = {
     },
     {
       id: "13",
-      slug: "servicios-creativos-a-medida-con-ia",
+      slug: "servicios-creativos-a-medida",
       category: "otros",
-      title_es: "Servicios creativos a medida con IA",
-      title_en: "Custom Creative Services with AI",
+      title_es: "Servicios creativos a medida",
+      title_en: "Custom Creative Services",
       desc_es:
         "Soluciones creativas y digitales a medida, según la necesidad de cada proyecto.",
       desc_en:

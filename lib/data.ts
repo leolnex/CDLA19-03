@@ -817,6 +817,67 @@ async function ensureService(service: Service) {
   );
 }
 
+// Renombra servicios publicados con slugs antiguos y actualiza sus textos
+// a la versión actual de initialData, conservando su lugar en la lista.
+async function migrateLegacyServiceSlugs() {
+  const legacySlugs: Record<string, string> = {
+    "presencia-digital-y-sitios-web-con-ia": "presencia-digital-y-sitios-web",
+    "marca-diseno-y-publicidad-con-ia": "marca-diseno-y-publicidad",
+    "redes-sociales-y-contenido-con-ia": "redes-sociales-y-contenido",
+    "automatizacion-e-ia-para-negocios": "automatizacion-para-negocios",
+    "servicios-creativos-a-medida-con-ia": "servicios-creativos-a-medida",
+  };
+
+  for (const [legacySlug, newSlug] of Object.entries(legacySlugs)) {
+    const service = initialData.services.find((s) => s.slug === newSlug);
+    if (!service) continue;
+    await executeQuery(
+      `UPDATE cdla_services
+       SET slug = ?, title_es = ?, title_en = ?, desc_es = ?, desc_en = ?,
+           ideal_es = ?, ideal_en = ?, bullets_es = ?, bullets_en = ?
+       WHERE slug = ?`,
+      [
+        newSlug,
+        String(service.title_es),
+        service.title_en ? String(service.title_en) : null,
+        service.desc_es ? String(service.desc_es) : null,
+        service.desc_en ? String(service.desc_en) : null,
+        service.ideal_es ? String(service.ideal_es) : null,
+        service.ideal_en ? String(service.ideal_en) : null,
+        JSON.stringify(service.bullets_es || []),
+        JSON.stringify(service.bullets_en || []),
+        legacySlug,
+      ],
+    );
+  }
+
+  // Servicios cuyo slug no cambió pero cuyos textos sí: actualiza el texto.
+  const refreshedSlugs = [
+    "diseno-de-interiores-y-visualizacion-de-espacios",
+  ];
+  for (const slug of refreshedSlugs) {
+    const service = initialData.services.find((s) => s.slug === slug);
+    if (!service) continue;
+    await executeQuery(
+      `UPDATE cdla_services
+       SET title_es = ?, title_en = ?, desc_es = ?, desc_en = ?,
+           ideal_es = ?, ideal_en = ?, bullets_es = ?, bullets_en = ?
+       WHERE slug = ?`,
+      [
+        String(service.title_es),
+        service.title_en ? String(service.title_en) : null,
+        service.desc_es ? String(service.desc_es) : null,
+        service.desc_en ? String(service.desc_en) : null,
+        service.ideal_es ? String(service.ideal_es) : null,
+        service.ideal_en ? String(service.ideal_en) : null,
+        JSON.stringify(service.bullets_es || []),
+        JSON.stringify(service.bullets_en || []),
+        slug,
+      ],
+    );
+  }
+}
+
 async function ensureProject(project: Project) {
   await executeQuery(
     `INSERT INTO cdla_projects
@@ -985,7 +1046,8 @@ export async function initializeDatabase(): Promise<void> {
     );
     await ensureMetric("visits_total", initialData.metrics.visits_total ?? 0);
 
-    // SERVICES: inserta solo servicios faltantes por slug
+    // SERVICES: renombra slugs antiguos e inserta solo servicios faltantes
+    await migrateLegacyServiceSlugs();
     for (const service of initialData.services) {
       await ensureService(service);
     }

@@ -66,17 +66,12 @@ export function StatsSection() {
       suffix: '+',
       label: t.home.statsCountries,
     },
-    {
-      value: metrics?.visits_total || 0,
-      suffix: '+',
-      label: t.home.statsVisits,
-    },
   ]
 
   return (
     <section className="border-y border-border bg-muted/30 py-12">
       <div className="mx-auto max-w-[1280px] px-4 md:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+        <div className="grid grid-cols-3 gap-8">
           {stats.map((stat, index) => (
             <div key={index} className="text-center">
               <div className="text-3xl font-bold md:text-4xl">
