@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/components/providers/language-provider";
@@ -83,6 +84,15 @@ export function ProjectDetail({ project }: { project: Project }) {
   const photos = gallery.length > 0 ? gallery : coverSrc ? [coverSrc] : [];
 
   const openPhoto = (index: number) => setLightbox(index);
+
+  useEffect(() => {
+    if (lightbox === null) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [lightbox]);
   const step = (dir: number) =>
     setLightbox((current) =>
       current === null
@@ -206,10 +216,11 @@ export function ProjectDetail({ project }: { project: Project }) {
         </section>
       </div>
 
-      {/* Visor de fotos a pantalla completa */}
-      {lightbox !== null && photos[lightbox] ? (
+      {/* Visor de fotos a pantalla completa (portal: siempre centrado en el celular) */}
+      {lightbox !== null && photos[lightbox]
+        ? createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
           role="dialog"
           aria-modal="true"
           onClick={() => setLightbox(null)}
@@ -263,8 +274,10 @@ export function ProjectDetail({ project }: { project: Project }) {
           >
             <ChevronRight className="h-6 w-6" />
           </button>
-        </div>
-      ) : null}
+        </div>,
+        document.body,
+          )
+        : null}
     </div>
   );
 }
