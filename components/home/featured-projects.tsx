@@ -207,9 +207,10 @@ export function FeaturedProjects() {
 
             return (
               <Link key={project.id} href={`/proyectos/${project.slug}`}>
-                <Card className="group overflow-hidden border-border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <Card className="reveal group overflow-hidden border-border hover:shadow-lg">
                   <div className="relative aspect-[16/10] overflow-hidden">
                     {coverSrc ? (
+                      <>
                       <Image
                         src={coverSrc}
                         alt={title}
@@ -218,6 +219,8 @@ export function FeaturedProjects() {
                         sizes="(max-width: 768px) 100vw, 50vw"
                         unoptimized={isApiImage}
                       />
+                      <span className="absolute bottom-2 left-2 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-sm">CodeDesignLA</span>
+                      </>
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center bg-muted">
                         <span className="text-muted-foreground">No image</span>

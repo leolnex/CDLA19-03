@@ -49,7 +49,7 @@ export function ProcessSection() {
         {/* Steps Grid */}
         <div className="grid gap-6 md:grid-cols-3">
           {steps.map((step, index) => (
-            <Card key={index} className="border-border">
+            <Card key={index} className="reveal border-border hover:shadow-lg" style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}>
               <CardHeader className="pb-2">
                 <p className="text-xs text-foreground/50">{step.step}</p>
                 <h3 className="text-lg font-semibold">{step.title}</h3>

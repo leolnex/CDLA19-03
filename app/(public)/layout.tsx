@@ -1,5 +1,6 @@
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
+import { Reveal } from '@/components/providers/reveal'
 
 export default function PublicLayout({
   children,
@@ -9,8 +10,9 @@ export default function PublicLayout({
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="flex-1">{children}</main>
+      <main className="page-enter flex-1">{children}</main>
       <Footer />
+      <Reveal />
     </div>
   )
 }

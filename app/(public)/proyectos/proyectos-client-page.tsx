@@ -7,8 +7,7 @@ import Image from "next/image";
 import { useLanguage } from "@/components/providers/language-provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Search, ExternalLink, X } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type { Project, ServiceCategory } from "@/lib/types";
 import { categoryLabels } from "@/lib/types";
 
@@ -137,8 +136,8 @@ function ProjectsContent() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const [searchTerm, setSearchTerm] = useState("");
-  const [appliedQuery, setAppliedQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(24);
+  
   const [activeCategory, setActiveCategory] = useState<
     ServiceCategory | "todos"
   >("todos");
@@ -242,22 +241,10 @@ function ProjectsContent() {
     [allProjects],
   );
 
-  const handleSearchSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = searchTerm.trim();
-    setAppliedQuery(q);
-    await applySearchAndFilters(q, activeCategory);
-  };
-
-  const handleCategoryClick = async (cat: ServiceCategory | "todos") => {
+  const handleCategoryClick = (cat: ServiceCategory | "todos") => {
     setActiveCategory(cat);
-    await applySearchAndFilters(appliedQuery, cat);
-  };
-
-  const clearSearch = async () => {
-    setSearchTerm("");
-    setAppliedQuery("");
-    await applySearchAndFilters("", activeCategory);
+    setVisibleCount(24);
+    setProjects(filterLocal(allProjects, "", cat));
   };
 
   return (
@@ -271,34 +258,6 @@ function ProjectsContent() {
 
         {/* Search & Filters */}
         <div className="mb-8 space-y-4">
-          <form onSubmit={handleSearchSubmit} className="flex gap-2">
-            <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/50" />
-              <Input
-                type="text"
-                placeholder={t.projects.searchPlaceholder}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-9"
-              />
-            </div>
-
-            <Button type="submit" disabled={loading || busy}>
-              {t.projects.search}
-            </Button>
-
-            {(searchTerm.trim() || appliedQuery.trim()) && (
-              <Button
-                type="button"
-                variant="outline"
-                onClick={clearSearch}
-                disabled={loading || busy}
-              >
-                <X className="mr-2 h-4 w-4" />
-                {language === "es" ? "Limpiar" : "Clear"}
-              </Button>
-            )}
-          </form>
 
           <div className="flex flex-wrap items-center gap-2">
             {categories.map((cat) => (
@@ -342,7 +301,7 @@ function ProjectsContent() {
           <>
             {/* Projects Grid */}
             <div className="grid gap-6 sm:grid-cols-2">
-              {projects.map((project: any) => {
+              {projects.slice(0, visibleCount).map((project: any, index: number) => {
                 const coverSrc = getImageSrc(
                   project.cover_image ?? project.cover_image_id,
                 );
@@ -359,11 +318,12 @@ function ProjectsContent() {
                 return (
                   <Card
                     key={project.id}
-                    className="group overflow-hidden border-border"
+                    className="reveal group overflow-hidden border-border hover:shadow-lg" style={{ "--reveal-delay": `${(index % 8) * 70}ms` } as React.CSSProperties}
                   >
                     <Link href={`/proyectos/${project.slug}`}>
                       <div className="relative aspect-[16/10] overflow-hidden">
                         {coverSrc ? (
+                          <>
                           <Image
                             src={coverSrc}
                             alt={title}
@@ -372,6 +332,8 @@ function ProjectsContent() {
                             sizes="(max-width: 768px) 100vw, 50vw"
                             unoptimized={isApiImage}
                           />
+                          <span className="absolute bottom-2 left-2 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-sm">CodeDesignLA</span>
+                          </>
                         ) : (
                           <div className="absolute inset-0 bg-muted flex items-center justify-center">
                             <span className="text-muted-foreground">
@@ -422,6 +384,18 @@ function ProjectsContent() {
                 );
               })}
             </div>
+
+            {visibleCount < projects.length && (
+              <div className="mt-10 flex justify-center">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  onClick={() => setVisibleCount((c) => c + 24)}
+                >
+                  {language === "es" ? "Ver más proyectos" : "Show more projects"}
+                </Button>
+              </div>
+            )}
 
             {/* Empty state */}
             {projects.length === 0 && (

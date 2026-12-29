@@ -69,7 +69,7 @@ export const translations = {
     // Projects
     projects: {
       title: "Portafolio",
-      desc: "Busca por ciudad (Quito, Cuenca), por nombre (Proyecto 1) o filtra por categoría.",
+      desc: "Explora ejemplos de trabajos y filtra por categoría.",
       searchPlaceholder: "Buscar ej: Quito, Cuenca, Proyecto 3...",
       search: "Buscar",
       results: "resultados",
@@ -269,7 +269,7 @@ export const translations = {
     // Projects
     projects: {
       title: "Portfolio",
-      desc: "Search by city (Quito, Cuenca), by name (Project 1) or filter by category.",
+      desc: "Explore examples of our work and filter by category.",
       searchPlaceholder: "Search e.g: Quito, Cuenca, Project 3...",
       search: "Search",
       results: "results",
