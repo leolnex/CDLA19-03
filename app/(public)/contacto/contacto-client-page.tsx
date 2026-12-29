@@ -462,16 +462,26 @@ export default function ContactoPage() {
         </div>
 
         {/* Features */}
-        <div className="mb-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-12 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
           {features.map((feature, index) => (
-            <Card key={index} className="border-border">
-              <CardContent className="p-4">
-                <div className="mb-3 flex items-center gap-2 text-foreground/50">
-                  {feature.icon}
-                  <span className="text-xs">{feature.label}</span>
+            <Card
+              key={index}
+              className="reveal border-border bg-gradient-to-br from-card via-card to-muted/50 hover:shadow-lg"
+              style={{ "--reveal-delay": `${index * 80}ms` } as React.CSSProperties}
+            >
+              <CardContent className="p-4 md:p-5">
+                <div className="mb-3 flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-foreground text-background">
+                    {feature.icon}
+                  </span>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-foreground/50">
+                    {feature.label}
+                  </span>
                 </div>
-                <h3 className="font-semibold">{feature.title}</h3>
-                <p className="text-sm text-foreground/70">{feature.desc}</p>
+                <h3 className="font-semibold leading-snug">{feature.title}</h3>
+                <p className="mt-1 text-[13px] leading-relaxed text-foreground/65 md:text-sm">
+                  {feature.desc}
+                </p>
               </CardContent>
             </Card>
           ))}
