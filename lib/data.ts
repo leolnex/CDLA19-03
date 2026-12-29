@@ -912,6 +912,41 @@ async function refreshDemoProjects() {
   }
 }
 
+// Actualiza portada/galería de proyectos que aún usan mockups o tienen
+// menos de 5 fotos, para que todos muestren fotografías reales.
+async function refreshProjectPhotos() {
+  const rows = await executeQuery<DbRow[]>(
+    `SELECT slug, cover_image, gallery_images FROM cdla_projects`,
+  );
+  const bySlug = new Map(
+    initialData.projects.map((pr: any) => [String(pr.slug), pr]),
+  );
+  for (const row of rows as any[]) {
+    const project: any = bySlug.get(String(row.slug));
+    if (!project) continue;
+    let gallery: unknown[] = [];
+    try {
+      gallery = JSON.parse(String(row.gallery_images || "[]"));
+    } catch {
+      gallery = [];
+    }
+    const needsUpdate =
+      String(row.cover_image || "").endsWith(".svg") ||
+      !Array.isArray(gallery) ||
+      gallery.length < 5 ||
+      gallery.some((g) => String(g).endsWith(".svg"));
+    if (!needsUpdate) continue;
+    await executeQuery(
+      `UPDATE cdla_projects SET cover_image = ?, gallery_images = ? WHERE slug = ?`,
+      [
+        String(project.cover_image || ""),
+        JSON.stringify(project.gallery_images || []),
+        String(project.slug),
+      ],
+    );
+  }
+}
+
 async function ensureProject(project: Project) {
   await executeQuery(
     `INSERT INTO cdla_projects
@@ -1092,6 +1127,7 @@ export async function initializeDatabase(): Promise<void> {
       await ensureProject(project);
     }
     await refreshDemoProjects();
+    await refreshProjectPhotos();
 
     const serviceCount = await executeQuery<DbRow[]>(
       `SELECT COUNT(*) AS cnt FROM cdla_services`,
