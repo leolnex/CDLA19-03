@@ -651,14 +651,13 @@ const extraPhotos = [
 // 5 fotos por proyecto: principal + secciones/ángulos distintos del trabajo.
 function projectGallery(service: any, index: number): string[] {
   const photos = service.hero_images.slice(0, 3);
-  const gallery = [
-    photos[index % 3],
-    photos[(index + 1) % 3],
-    photos[(index + 2) % 3],
-    extraPhotos[index % extraPhotos.length],
-    extraPhotos[(index + 2) % extraPhotos.length],
-  ].filter(Boolean);
-  return Array.from(new Set(gallery)).slice(0, 5);
+  const pool = Array.from(new Set([...photos, ...extraPhotos])).filter(Boolean);
+  const gallery: string[] = [];
+  for (let i = 0; gallery.length < 5 && i < pool.length * 2; i++) {
+    const candidate = pool[(index + i) % pool.length];
+    if (!gallery.includes(candidate)) gallery.push(candidate);
+  }
+  return gallery.slice(0, 5);
 }
 
 // Proyectos base: portada y galería con fotografías reales (sin mockups).
