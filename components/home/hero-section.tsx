@@ -27,7 +27,7 @@ function normalizeCategoryKey(value?: string | null): string {
     v === "appmovil" ||
     v === "app"
   ) {
-    return "app_movil";
+    return "app-movil";
   }
   if (v === "web" || v === "website" || v.includes("sitio")) return "website";
   if (v.includes("logo")) return "logo";

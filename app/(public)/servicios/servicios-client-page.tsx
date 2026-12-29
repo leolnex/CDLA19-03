@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useLanguage } from "@/components/providers/language-provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import {
   Check,
   Globe,
@@ -25,8 +24,8 @@ function normalizeCategoryKey(value?: string | null): ServiceCategory {
   const v = String(value).toLowerCase().trim();
 
   // Normalize legacy / variants
-  if (v === "app-movil" || v === "app móvil" || v === "appmovil" || v === "app")
-    return "app_movil" as any;
+  if (v === "app_movil" || v === "app_movil" || v === "app-movil" || v === "app móvil" || v === "appmovil" || v === "app")
+    return "app-movil";
   if (v === "web" || v === "website" || v.includes("sitio")) return "website";
   if (v.includes("logo")) return "logo";
   if (v.includes("red")) return "redes";
@@ -45,8 +44,7 @@ function getCategoryLabelSafe(category: any, language: "es" | "en") {
 
 const categoryIcons: Record<ServiceCategory, React.ReactNode> = {
   website: <Globe className="h-5 w-5" />,
-  // IMPORTANT: use the normalized key here (app_movil), not app-movil
-  app_movil: (<Smartphone className="h-5 w-5" />) as any,
+    "app-movil": <Smartphone className="h-5 w-5" />,
   logo: <Palette className="h-5 w-5" />,
   redes: <Share2 className="h-5 w-5" />,
   tarjetas: <CreditCard className="h-5 w-5" />,
@@ -85,7 +83,7 @@ export default function ServiciosPage() {
   const categories: (ServiceCategory | "todos")[] = [
     "todos",
     "website",
-    "app_movil" as any,
+    "app-movil",
     "logo",
     "redes",
     "tarjetas",
@@ -211,9 +209,6 @@ export default function ServiciosPage() {
                         <h3 className="font-semibold">{title}</h3>
                       </div>
                     </div>
-                    <Badge variant="secondary" className="text-xs">
-                      {service.slug}
-                    </Badge>
                   </div>
                 </CardHeader>
 
