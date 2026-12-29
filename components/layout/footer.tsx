@@ -189,7 +189,7 @@ export function Footer() {
         {/* Bottom */}
         <div className="mt-8 border-t border-border pt-8">
           <p className="text-center text-sm text-foreground/60">
-            C {new Date().getFullYear()} CodeDesignLA. {t.footer.rights}
+            © {new Date().getFullYear()} CodeDesignLA. {t.footer.rights}
           </p>
         </div>
       </div>

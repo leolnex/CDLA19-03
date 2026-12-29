@@ -21,7 +21,7 @@ export const translations = {
       statsProjects: "Proyectos entregados",
       statsYears: "Años de experiencia",
       statsCountries: "Países activos",
-      statsVisits: "Visitas (demo)",
+      statsVisits: "Visitas",
       processTitle: "Proceso simple y claro",
       processSubtitle: "Cómo trabajamos",
       processDesc:
@@ -222,7 +222,7 @@ export const translations = {
       statsProjects: "Projects delivered",
       statsYears: "Years of experience",
       statsCountries: "Active countries",
-      statsVisits: "Visits (demo)",
+      statsVisits: "Visits",
       processTitle: "Simple and clear process",
       processSubtitle: "How we work",
       processDesc:
