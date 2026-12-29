@@ -54,7 +54,7 @@ function getImageSrc(val: unknown): string | null {
   }
   if (typeof val === "string") {
     const s = val.trim();
-    if (s.startsWith("/api/images/")) return s;
+    if (s.startsWith("/")) return s;
     if (s.startsWith("http://") || s.startsWith("https://")) return s;
     if (/^\d+$/.test(s)) return `/api/images/${s}`;
   }

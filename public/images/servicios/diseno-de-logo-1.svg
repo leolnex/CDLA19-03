@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f8fafc"/>
+  <circle cx="720" cy="60" r="150" fill="#db2777" opacity="0.12"/>
+  <circle cx="60" cy="540" r="130" fill="#db2777" opacity="0.10"/>
+  <rect x="170" y="150" width="460" height="340" rx="22" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/><rect x="330.0" y="205.0" width="36.4" height="36.4" rx="7.8" fill="#111827" opacity="1"/><rect x="376.8" y="205.0" width="36.4" height="36.4" rx="7.8" fill="#111827" opacity="1"/><rect x="330.0" y="251.8" width="36.4" height="36.4" rx="7.8" fill="#111827" opacity="1"/><rect x="376.8" y="251.8" width="36.4" height="36.4" rx="7.8" fill="#111827" opacity="0.45"/><rect x="423.6" y="251.8" width="36.4" height="36.4" rx="7.8" fill="#111827" opacity="1"/><rect x="376.8" y="298.6" width="36.4" height="36.4" rx="7.8" fill="#111827" opacity="1"/><rect x="423.6" y="298.6" width="36.4" height="36.4" rx="7.8" fill="#111827" opacity="1"/><text x="400" y="392" text-anchor="middle" font-family="Arial" font-size="40" font-weight="700" fill="#111827">CodeDesignLA</text><rect x="330" y="416" width="140" height="6" rx="3" fill="#db2777"/><circle cx="310" cy="458" r="17" fill="#db2777"/><circle cx="368" cy="458" r="17" fill="#111827"/><circle cx="426" cy="458" r="17" fill="#94a3b8"/><circle cx="484" cy="458" r="17" fill="#e2e8f0"/>
+  
+  <rect x="48.0" y="40.0" width="12.6" height="12.6" rx="2.7" fill="#111827" opacity="1"/><rect x="64.2" y="40.0" width="12.6" height="12.6" rx="2.7" fill="#111827" opacity="1"/><rect x="48.0" y="56.2" width="12.6" height="12.6" rx="2.7" fill="#111827" opacity="1"/><rect x="64.2" y="56.2" width="12.6" height="12.6" rx="2.7" fill="#111827" opacity="0.45"/><rect x="80.4" y="56.2" width="12.6" height="12.6" rx="2.7" fill="#111827" opacity="1"/><rect x="64.2" y="72.4" width="12.6" height="12.6" rx="2.7" fill="#111827" opacity="1"/><rect x="80.4" y="72.4" width="12.6" height="12.6" rx="2.7" fill="#111827" opacity="1"/>
+  <text x="118" y="72" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#111827">CodeDesignLA</text>
+  <rect x="48" y="112" width="72" height="6" rx="3" fill="#db2777"/>
+  <text x="48" y="560" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#111827">Diseño de logo</text>
+  <text x="752" y="560" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#64748b">codedesignla.com</text>
+</svg>

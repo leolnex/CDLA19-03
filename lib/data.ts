@@ -878,6 +878,40 @@ async function migrateLegacyServiceSlugs() {
   }
 }
 
+// Actualiza las imágenes de los servicios a los mockups de marca actuales.
+async function refreshServiceImages() {
+  for (const service of initialData.services) {
+    await executeQuery(
+      `UPDATE cdla_services SET hero_images = ? WHERE slug = ?`,
+      [JSON.stringify(service.hero_images || []), String(service.slug)],
+    );
+  }
+}
+
+// Actualiza los proyectos demo existentes a los mockups de marca actuales.
+async function refreshDemoProjects() {
+  for (const project of initialData.projects) {
+    await executeQuery(
+      `UPDATE cdla_projects
+       SET category = ?, title_es = ?, title_en = ?, desc_es = ?, desc_en = ?,
+           location = ?, featured = ?, cover_image = ?, gallery_images = ?
+       WHERE slug = ?`,
+      [
+        String(project.category),
+        String(project.title_es),
+        project.title_en ? String(project.title_en) : null,
+        project.desc_es ? String(project.desc_es) : null,
+        project.desc_en ? String(project.desc_en) : null,
+        project.location ? String(project.location) : null,
+        project.featured ? 1 : 0,
+        String((project as any).cover_image || ""),
+        JSON.stringify((project as any).gallery_images || []),
+        String(project.slug),
+      ],
+    );
+  }
+}
+
 async function ensureProject(project: Project) {
   await executeQuery(
     `INSERT INTO cdla_projects
@@ -1051,11 +1085,13 @@ export async function initializeDatabase(): Promise<void> {
     for (const service of initialData.services) {
       await ensureService(service);
     }
+    await refreshServiceImages();
 
     // PROJECTS: inserta solo proyectos faltantes por slug
     for (const project of initialData.projects) {
       await ensureProject(project);
     }
+    await refreshDemoProjects();
 
     const serviceCount = await executeQuery<DbRow[]>(
       `SELECT COUNT(*) AS cnt FROM cdla_services`,

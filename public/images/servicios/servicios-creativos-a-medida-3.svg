@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f8fafc"/>
+  <circle cx="720" cy="60" r="150" fill="#9333ea" opacity="0.12"/>
+  <circle cx="60" cy="540" r="130" fill="#9333ea" opacity="0.10"/>
+  <circle cx="300" cy="300" r="120" fill="#9333ea" opacity="0.85"/><rect x="390" y="185" width="210" height="210" rx="28" fill="#111827" opacity="0.92" transform="rotate(10 495 290)"/><path d="M250 440 L400 300 L550 440 Z" fill="#9333ea" opacity="0.45"/><rect x="448.0" y="248.0" width="23.8" height="23.8" rx="5.1" fill="#ffffff" opacity="1"/><rect x="478.6" y="248.0" width="23.8" height="23.8" rx="5.1" fill="#ffffff" opacity="1"/><rect x="448.0" y="278.6" width="23.8" height="23.8" rx="5.1" fill="#ffffff" opacity="1"/><rect x="478.6" y="278.6" width="23.8" height="23.8" rx="5.1" fill="#ffffff" opacity="0.45"/><rect x="509.2" y="278.6" width="23.8" height="23.8" rx="5.1" fill="#ffffff" opacity="1"/><rect x="478.6" y="309.2" width="23.8" height="23.8" rx="5.1" fill="#ffffff" opacity="1"/><rect x="509.2" y="309.2" width="23.8" height="23.8" rx="5.1" fill="#ffffff" opacity="1"/><text x="400" y="500" text-anchor="middle" font-family="Arial" font-size="26" font-weight="700" fill="#111827">CodeDesignLA</text>
+  
+  <rect x="48.0" y="40.0" width="12.6" height="12.6" rx="2.7" fill="#111827" opacity="1"/><rect x="64.2" y="40.0" width="12.6" height="12.6" rx="2.7" fill="#111827" opacity="1"/><rect x="48.0" y="56.2" width="12.6" height="12.6" rx="2.7" fill="#111827" opacity="1"/><rect x="64.2" y="56.2" width="12.6" height="12.6" rx="2.7" fill="#111827" opacity="0.45"/><rect x="80.4" y="56.2" width="12.6" height="12.6" rx="2.7" fill="#111827" opacity="1"/><rect x="64.2" y="72.4" width="12.6" height="12.6" rx="2.7" fill="#111827" opacity="1"/><rect x="80.4" y="72.4" width="12.6" height="12.6" rx="2.7" fill="#111827" opacity="1"/>
+  <text x="118" y="72" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#111827">CodeDesignLA</text>
+  <rect x="48" y="112" width="72" height="6" rx="3" fill="#9333ea"/>
+  <text x="48" y="560" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#111827">Servicios creativos</text>
+  <text x="752" y="560" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#64748b">codedesignla.com</text>
+</svg>

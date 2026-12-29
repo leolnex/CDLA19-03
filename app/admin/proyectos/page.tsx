@@ -128,7 +128,7 @@ function getImageSrc(val: unknown): string | null {
   if (typeof val === "string") {
     const s = val.trim();
     if (!s) return null;
-    if (s.startsWith("/api/images/")) return s;
+    if (s.startsWith("/")) return s;
     if (s.startsWith("http")) return s; // legacy URL
     if (/^\d+$/.test(s)) return `/api/images/${s}`; // numeric id stored as string
   }
