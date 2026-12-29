@@ -56,7 +56,7 @@ function getImageSrc(val: unknown): string | null {
     const s = val.trim();
 
     // already internal
-    if (s.startsWith("/api/images/")) return s;
+    if (s.startsWith("/")) return s;
 
     // legacy external
     if (s.startsWith("http://") || s.startsWith("https://")) return s;

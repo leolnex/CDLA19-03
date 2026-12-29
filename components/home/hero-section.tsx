@@ -10,10 +10,10 @@ import type { Service } from "@/lib/types";
 import { categoryLabels } from "@/lib/types";
 
 const fallbackImages = [
-  "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
-  "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&h=600&fit=crop",
-  "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&h=600&fit=crop",
-  "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=600&fit=crop",
+  "/images/servicios/presencia-digital-y-sitios-web-1.svg",
+  "/images/servicios/marca-diseno-y-publicidad-1.svg",
+  "/images/servicios/redes-sociales-y-contenido-1.svg",
+  "/images/servicios/servicios-creativos-a-medida-1.svg",
 ];
 
 function normalizeCategoryKey(value?: string | null): string {
@@ -56,7 +56,7 @@ function getHeroImageSrc(val: unknown, fallbackIndex = 0): string {
   }
   if (typeof val === "string") {
     const s = val.trim();
-    if (s.startsWith("/api/images/")) return s;
+    if (s.startsWith("/")) return s;
     if (s.startsWith("http://") || s.startsWith("https://")) return s;
     if (/^\d+$/.test(s)) return `/api/images/${s}`;
   }
