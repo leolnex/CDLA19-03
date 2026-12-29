@@ -18,8 +18,8 @@ function normalizeCategoryKey(value: unknown): string | null {
   const v = String(value).toLowerCase().trim();
 
   // Normalize common legacy/variants
-  if (v === "app-movil" || v === "app móvil" || v === "appmovil" || v === "app")
-    return "app_movil";
+  if (v === "app_movil" || v === "app-movil" || v === "app móvil" || v === "appmovil" || v === "app")
+    return "app-movil";
   if (v === "web" || v === "website" || v === "sitio web") return "website";
   if (v === "red" || v === "redes" || v === "redes sociales") return "redes";
   if (v === "tarjeta" || v === "tarjetas" || v.includes("tarjet"))
