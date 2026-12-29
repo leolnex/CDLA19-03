@@ -123,7 +123,7 @@ export const initialData: AppData = {
       bullets_es: ["Diseño premium", "Archivos para impresión", "Variantes"],
       bullets_en: ["Premium design", "Print-ready files", "Variants"],
       hero_images: [
-        "https://images.unsplash.com/photo-1572502742566-c068c3bf72e3?w=800&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&h=600&fit=crop",
         "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=600&fit=crop",
         "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop",
         "/images/servicios/tarjetas-de-presentacion-1.svg",
@@ -265,7 +265,7 @@ export const initialData: AppData = {
         "Presence on maps and local directories",
       ],
       hero_images: [
-        "https://images.unsplash.com/photo-1524661136-423995f22d0b?w=800&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&h=600&fit=crop",
         "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&h=600&fit=crop",
         "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&h=600&fit=crop",
         "/images/servicios/perfil-de-empresa-en-google-y-reputacion-local-1.svg",
@@ -640,10 +640,41 @@ const demoBusinessTypes: Array<[string, string]> = [
   ["Boutique", "Boutique"],
 ];
 
+const extraPhotos = [
+  "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop",
+  "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=600&fit=crop",
+  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop",
+  "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&h=600&fit=crop",
+  "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=600&fit=crop",
+];
+
+// 5 fotos por proyecto: principal + secciones/ángulos distintos del trabajo.
+function projectGallery(service: any, index: number): string[] {
+  const photos = service.hero_images.slice(0, 3);
+  const gallery = [
+    photos[index % 3],
+    photos[(index + 1) % 3],
+    photos[(index + 2) % 3],
+    extraPhotos[index % extraPhotos.length],
+    extraPhotos[(index + 2) % extraPhotos.length],
+  ].filter(Boolean);
+  return Array.from(new Set(gallery)).slice(0, 5);
+}
+
+// Proyectos base: portada y galería con fotografías reales (sin mockups).
+initialData.projects.forEach((project: any, index: number) => {
+  const service =
+    initialData.services.find((sv: any) => sv.category === project.category) ||
+    initialData.services[index % initialData.services.length];
+  const gallery = projectGallery(service, index);
+  project.cover_image = gallery[0];
+  project.gallery_images = gallery;
+});
+
 for (const service of initialData.services) {
   demoBusinessTypes.forEach(([tipoEs, tipoEn], index) => {
-    const photo =
-      service.hero_images[index % 3] || service.hero_images[0] || "";
+    const gallery = projectGallery(service, index);
+    const photo = gallery[0] || "";
     initialData.projects.push({
       id: `demo-${service.slug}-${index + 1}`,
       slug: `demo-${service.slug}-${index + 1}`,
@@ -655,7 +686,7 @@ for (const service of initialData.services) {
       location: "Waterbury, CT",
       featured: false,
       cover_image: photo,
-      gallery_images: [photo, `/images/servicios/${service.slug}-1.svg`],
+      gallery_images: gallery,
       status: "publish",
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),

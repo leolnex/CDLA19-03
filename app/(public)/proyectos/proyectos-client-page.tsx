@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ExternalLink } from "lucide-react";
 import type { Project, ServiceCategory } from "@/lib/types";
 import { categoryLabels } from "@/lib/types";
+import { Watermark } from "@/components/ui/watermark";
 
 // ---------- helpers ----------
 function normalizeText(input: unknown): string {
@@ -332,7 +333,7 @@ function ProjectsContent() {
                             sizes="(max-width: 768px) 100vw, 50vw"
                             unoptimized={isApiImage}
                           />
-                          <span className="absolute bottom-2 left-2 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-sm">CodeDesignLA</span>
+                          <Watermark />
                           </>
                         ) : (
                           <div className="absolute inset-0 bg-muted flex items-center justify-center">

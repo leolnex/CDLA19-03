@@ -1,114 +1,98 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/components/providers/language-provider";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { Watermark } from "@/components/ui/watermark";
+import { ArrowLeft, ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import type { Project } from "@/lib/types";
 import { categoryLabels } from "@/lib/types";
 
-// Helper to get image source - handles numeric IDs (number or numeric string) and legacy URLs
 function getImageSrc(val: unknown): string | null {
   if (typeof val === "number" && val > 0) return `/api/images/${val}`;
-
   if (typeof val === "string") {
     const s = val.trim();
     if (!s) return null;
     if (s.startsWith("/")) return s;
     if (s.startsWith("http")) return s;
-    // numeric string id -> /api/images/:id
     if (/^\d+$/.test(s)) return `/api/images/${s}`;
   }
-
   return null;
 }
 
 type CategoryKey = keyof typeof categoryLabels;
 
 function normalizeCategoryKey(input: unknown): CategoryKey {
-  const raw = String(input ?? "")
-    .trim()
-    .toLowerCase();
+  const raw = String(input ?? "").trim().toLowerCase();
   const normalized = raw.replace(/_/g, "-").replace(/\s+/g, "-");
-
   const aliases: Record<string, CategoryKey> = {
     appmovil: "app-movil",
     "app-movil": "app-movil",
-    "app-movil-": "app-movil",
-    "app-mobile": "app-movil",
     "mobile-app": "app-movil",
     mobile: "app-movil",
-
     tarjetas: "tarjetas",
-    "tarjetas-de-presentacion": "tarjetas",
-    "tarjetas-presentacion": "tarjetas",
     "business-cards": "tarjetas",
-
     redes: "redes",
     "redes-sociales": "redes",
     social: "redes",
     "social-media": "redes",
-
     logo: "logo",
     logos: "logo",
-
     website: "website",
     web: "website",
     "sitio-web": "website",
-
     otros: "otros",
     other: "otros",
   };
-
   const key = aliases[normalized] ?? (normalized as CategoryKey);
   return key in categoryLabels ? key : "website";
 }
 
-interface ProjectDetailProps {
-  project: Project;
-}
+const angleLabels = {
+  es: ["Vista principal", "Sección destacada", "Detalle del diseño", "Otra vista del trabajo", "Resultado final"],
+  en: ["Main view", "Featured section", "Design detail", "Another view of the work", "Final result"],
+};
 
-export function ProjectDetail({ project }: ProjectDetailProps) {
+export function ProjectDetail({ project }: { project: Project }) {
   const { language, t } = useLanguage();
-
-  const safeTitleEs = project?.title_es ?? "";
-  const safeTitleEn = project?.title_en ?? safeTitleEs;
-  const safeDescEs = project?.desc_es ?? "";
-  const safeDescEn = project?.desc_en ?? safeDescEs;
-  const safeLocation = (project?.location ?? "").trim();
+  const [lightbox, setLightbox] = useState<number | null>(null);
 
   const title =
-    (language === "es" ? safeTitleEs : safeTitleEn) ||
-    safeTitleEs ||
-    safeTitleEn ||
+    (language === "es" ? project?.title_es : project?.title_en) ||
+    project?.title_es ||
     "Proyecto";
   const desc =
-    (language === "es" ? safeDescEs : safeDescEn) ||
-    safeDescEs ||
-    safeDescEn ||
+    (language === "es" ? project?.desc_es : project?.desc_en) ||
+    project?.desc_es ||
     "";
-
+  const location = (project?.location ?? "").trim();
   const categoryKey = normalizeCategoryKey((project as any)?.category);
   const categoryLabel =
-    categoryLabels?.[categoryKey]?.[language] ??
-    categoryLabels?.website?.[language] ??
-    String(categoryKey);
+    categoryLabels?.[categoryKey]?.[language] ?? String(categoryKey);
 
-  const coverSrc = getImageSrc((project as any)?.cover_image);
-  const isApiCover = !!coverSrc && coverSrc.startsWith("/api/images/");
-
-  const galleryImages: unknown[] = Array.isArray(
-    (project as any)?.gallery_images,
+  const gallery = (
+    Array.isArray((project as any)?.gallery_images)
+      ? (project as any).gallery_images
+      : []
   )
-    ? (project as any).gallery_images
-    : [];
+    .map(getImageSrc)
+    .filter(Boolean) as string[];
+  const coverSrc = getImageSrc((project as any)?.cover_image) || gallery[0];
+  const photos = gallery.length > 0 ? gallery : coverSrc ? [coverSrc] : [];
+
+  const openPhoto = (index: number) => setLightbox(index);
+  const step = (dir: number) =>
+    setLightbox((current) =>
+      current === null
+        ? null
+        : (current + dir + photos.length) % photos.length,
+    );
 
   return (
     <div className="py-8 md:py-12">
-      <div className="mx-auto max-w-[1280px] px-4 md:px-6 lg:px-8">
-        {/* Back Link */}
+      <div className="mx-auto max-w-[1100px] px-4 md:px-6 lg:px-8">
         <Link
           href="/proyectos"
           className="mb-6 inline-flex items-center gap-1 text-sm text-foreground/70 hover:text-foreground"
@@ -117,188 +101,170 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           {t.projects.backToProjects}
         </Link>
 
-        {/* Hero Image with Overlay */}
-        <div className="relative mb-8 aspect-[21/9] overflow-hidden rounded-2xl">
-          {coverSrc ? (
+        {/* Título y descripción legibles, fuera de la foto */}
+        <p className="text-sm font-medium uppercase tracking-wide text-foreground/50">
+          {categoryLabel}
+          {location ? ` · ${location}` : ""}
+        </p>
+        <h1 className="mt-2 text-3xl font-bold leading-tight md:text-4xl">
+          {title}
+        </h1>
+        {desc ? (
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-foreground/70">
+            {desc}
+          </p>
+        ) : null}
+
+        {/* Foto principal: tocar para abrir */}
+        {coverSrc ? (
+          <button
+            type="button"
+            onClick={() => openPhoto(0)}
+            className="reveal group relative mt-8 block aspect-[16/9] w-full overflow-hidden rounded-2xl text-left"
+            aria-label={language === "es" ? "Abrir foto" : "Open photo"}
+          >
             <Image
               src={coverSrc}
               alt={title}
               fill
-              className="object-cover"
               priority
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               sizes="100vw"
-              unoptimized={isApiCover}
+              unoptimized={coverSrc.startsWith("/api/images/")}
             />
-          ) : (
-            <div className="absolute inset-0 flex items-center justify-center bg-muted">
-              <span className="text-sm text-muted-foreground">No image</span>
-            </div>
-          )}
-
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-
-          <div className="absolute bottom-0 left-0 p-6 text-white md:p-10">
-            <p className="text-sm opacity-80">
-              {(safeLocation || "-") + " • " + categoryLabel}
-            </p>
-            <h1 className="mt-1 text-3xl font-bold md:text-4xl lg:text-5xl">
-              {title}
-            </h1>
-            {desc ? (
-              <p className="mt-2 max-w-xl text-white/80">{desc}</p>
-            ) : null}
-
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Button variant="secondary" asChild>
-                <Link href={`/contacto?servicio=${categoryKey}`}>
-                  {t.projects.requestQuote}
-                </Link>
-              </Button>
-              <Button
-                variant="outline"
-                className="border-white/30 text-white hover:bg-white/10"
-                asChild
-              >
-                <Link href="/proyectos">{t.projects.viewMore}</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-
-        {/* Info Cards */}
-        <div className="mb-12 grid gap-4 sm:grid-cols-2">
-          <Card className="border-border">
-            <CardContent className="p-4">
-              <p className="text-xs text-foreground/50">
-                {t.projects.location}
-              </p>
-              <p className="font-medium">{safeLocation || "-"}</p>
-            </CardContent>
-          </Card>
-          <Card className="border-border">
-            <CardContent className="p-4">
-              <p className="text-xs text-foreground/50">
-                {t.projects.category}
-              </p>
-              <p className="font-medium text-foreground/70">{categoryLabel}</p>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Gallery */}
-        {galleryImages.length > 0 ? (
-          <div className="mb-12">
-            <h2 className="mb-2 text-xl font-bold">{t.projects.gallery}</h2>
-            <p className="mb-6 text-foreground/70">{t.projects.galleryDesc}</p>
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {galleryImages.map((img, index) => {
-                const gallerySrc = getImageSrc(img);
-                if (!gallerySrc) return null;
-                const isApiGallery = gallerySrc.startsWith("/api/images/");
-
-                return (
-                  <div
-                    key={index}
-                    className="relative aspect-[4/3] overflow-hidden rounded-xl"
-                  >
-                    <Image
-                      src={gallerySrc}
-                      alt={`${title} - ${index + 1}`}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      unoptimized={isApiGallery}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        ) : coverSrc ? (
-          // If no gallery, show cover as gallery
-          <div className="mb-12">
-            <h2 className="mb-2 text-xl font-bold">{t.projects.gallery}</h2>
-            <p className="mb-6 text-foreground/70">{t.projects.galleryDesc}</p>
-            <div className="relative aspect-[16/9] overflow-hidden rounded-xl">
-              <Image
-                src={coverSrc}
-                alt={title}
-                fill
-                className="object-cover"
-                sizes="100vw"
-                unoptimized={isApiCover}
-              />
-            </div>
-          </div>
+            <Watermark />
+          </button>
         ) : null}
 
-        {/* Details Card */}
-        <Card className="mb-12 border-border">
-          <CardHeader>
-            <h2 className="text-lg font-semibold">{t.projects.details}</h2>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex justify-between border-b border-border pb-2">
-              <span className="text-foreground/70">{t.projects.location}</span>
-              <span>{safeLocation || "-"}</span>
-            </div>
-            <div className="flex justify-between border-b border-border pb-2">
-              <span className="text-foreground/70">{t.projects.category}</span>
-              <span>{categoryLabel}</span>
-            </div>
-
-            <p className="text-sm text-foreground/50">
-              {t.projects.detailsNote}
+        {/* Galería: 5 fotos del trabajo desde distintos ángulos/secciones */}
+        {photos.length > 1 ? (
+          <section className="mt-12">
+            <h2 className="text-xl font-bold">{t.projects.gallery}</h2>
+            <p className="mt-1 text-sm text-foreground/60">
+              {language === "es"
+                ? "Toca cualquier foto para verla en grande."
+                : "Tap any photo to view it larger."}
             </p>
-
-            <div className="space-y-2 pt-2">
-              <Button className="w-full" asChild>
-                <Link href="/contacto">{t.nav.contact}</Link>
-              </Button>
-
-              <Button variant="outline" className="w-full" asChild>
-                <a
-                  href="https://wa.me/15709144529"
-                  target="_blank"
-                  rel="noopener noreferrer"
+            <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+              {photos.map((src, index) => (
+                <figure
+                  key={`${src}-${index}`}
+                  className={`reveal ${index === 0 ? "col-span-2 md:col-span-1" : ""}`}
+                  style={{ "--reveal-delay": `${index * 70}ms` } as React.CSSProperties}
                 >
-                  WhatsApp
-                </a>
-              </Button>
-
-              {categoryKey === "website" && (project as any)?.project_url ? (
-                <Button variant="outline" className="w-full" asChild>
-                  <a
-                    href={String((project as any).project_url)}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => openPhoto(index)}
+                    className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl"
+                    aria-label={`${angleLabels[language][index] || title}`}
                   >
-                    <ExternalLink className="mr-2 h-4 w-4" />
-                    {t.projects.visit}
-                  </a>
-                </Button>
-              ) : null}
+                    <Image
+                      src={src}
+                      alt={`${title} — ${angleLabels[language][index] || index + 1}`}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 50vw, 33vw"
+                      unoptimized={src.startsWith("/api/images/")}
+                    />
+                    <Watermark />
+                  </button>
+                  <figcaption className="mt-2 text-xs text-foreground/55">
+                    {angleLabels[language][index] || `${index + 1}`}
+                  </figcaption>
+                </figure>
+              ))}
             </div>
-          </CardContent>
-        </Card>
+          </section>
+        ) : null}
 
-        {/* Like Style CTA */}
-        <div className="flex flex-col items-center justify-between gap-6 rounded-2xl border border-border bg-muted/30 p-8 sm:flex-row">
+        {/* Una sola llamada a la acción, sin bloques repetidos */}
+        <section className="mt-14 flex flex-col items-start justify-between gap-5 rounded-2xl border border-border bg-muted/30 p-6 sm:flex-row sm:items-center md:p-8">
           <div>
             <h2 className="text-xl font-bold">{t.projects.likeStyle}</h2>
-            <p className="text-foreground/70">{t.projects.likeDesc}</p>
+            <p className="mt-1 text-sm text-foreground/65">{t.projects.likeDesc}</p>
           </div>
-          <div className="flex gap-3">
-            <Button variant="outline" asChild>
-              <Link href="/proyectos">{t.projects.viewMore}</Link>
-            </Button>
+          <div className="flex flex-wrap gap-3">
             <Button asChild>
-              <Link href="/contacto">{t.nav.contact}</Link>
+              <Link href={`/contacto?servicio=${categoryKey}`}>
+                {t.projects.requestQuote}
+              </Link>
             </Button>
+            <Button variant="outline" asChild>
+              <a href="https://wa.me/15709144529" target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>
+            </Button>
+            {categoryKey === "website" && (project as any)?.project_url ? (
+              <Button variant="outline" asChild>
+                <a href={String((project as any).project_url)} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink className="mr-2 h-4 w-4" />
+                  {t.projects.visit}
+                </a>
+              </Button>
+            ) : null}
           </div>
-        </div>
+        </section>
       </div>
+
+      {/* Visor de fotos a pantalla completa */}
+      {lightbox !== null && photos[lightbox] ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-4"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            type="button"
+            className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+            onClick={() => setLightbox(null)}
+            aria-label={language === "es" ? "Cerrar" : "Close"}
+          >
+            <X className="h-6 w-6" />
+          </button>
+          <button
+            type="button"
+            className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+            onClick={(e) => {
+              e.stopPropagation();
+              step(-1);
+            }}
+            aria-label={language === "es" ? "Anterior" : "Previous"}
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+          <figure
+            className="relative max-h-[85vh] w-full max-w-4xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl">
+              <Image
+                src={photos[lightbox]}
+                alt={`${title} — ${angleLabels[language][lightbox] || lightbox + 1}`}
+                fill
+                className="object-contain"
+                sizes="100vw"
+                unoptimized={photos[lightbox].startsWith("/api/images/")}
+              />
+              <Watermark />
+            </div>
+            <figcaption className="mt-3 text-center text-sm text-white/75">
+              {angleLabels[language][lightbox] || ""} · {lightbox + 1} / {photos.length}
+            </figcaption>
+          </figure>
+          <button
+            type="button"
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+            onClick={(e) => {
+              e.stopPropagation();
+              step(1);
+            }}
+            aria-label={language === "es" ? "Siguiente" : "Next"}
+          >
+            <ChevronRight className="h-6 w-6" />
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import { Watermark } from "@/components/ui/watermark";
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/components/providers/language-provider";
@@ -219,7 +220,7 @@ export function FeaturedProjects() {
                         sizes="(max-width: 768px) 100vw, 50vw"
                         unoptimized={isApiImage}
                       />
-                      <span className="absolute bottom-2 left-2 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-sm">CodeDesignLA</span>
+                      <Watermark />
                       </>
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center bg-muted">
