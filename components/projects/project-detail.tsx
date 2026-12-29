@@ -220,14 +220,25 @@ export function ProjectDetail({ project }: { project: Project }) {
       {lightbox !== null && photos[lightbox]
         ? createPortal(
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black p-4"
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100dvh",
+            backgroundColor: "#000",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
           role="dialog"
           aria-modal="true"
           onClick={() => setLightbox(null)}
         >
           <button
             type="button"
-            className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+            className="absolute right-4 top-4 z-10 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/25"
             onClick={() => setLightbox(null)}
             aria-label={language === "es" ? "Cerrar" : "Close"}
           >
@@ -235,7 +246,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           </button>
           <button
             type="button"
-            className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+            className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/25"
             onClick={(e) => {
               e.stopPropagation();
               step(-1);
@@ -265,7 +276,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           </figure>
           <button
             type="button"
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+            className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/25"
             onClick={(e) => {
               e.stopPropagation();
               step(1);
